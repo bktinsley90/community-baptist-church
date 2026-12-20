@@ -33,6 +33,11 @@ describe("public church content procedures", () => {
     expect(dbMocks.createContactMessage).not.toHaveBeenCalled();
   });
 
+  it("requires the contact message to contain more than 10 characters", async () => {
+    await expect(caller.contact.submit({ name: "Jordan Smith", email: "jordan@example.org", subject: "Prayer request", message: "1234567890" })).rejects.toThrow();
+    await expect(caller.contact.submit({ name: "Jordan Smith", email: "jordan@example.org", subject: "Prayer request", message: "12345678901" })).resolves.toEqual({ success: true, emailNotificationSent: true });
+  });
+
   it("stores a valid contact message and tracks notification delivery", async () => {
     await expect(caller.contact.submit({ name: "Jordan Smith", email: "jordan@example.org", subject: "Prayer request", message: "Please keep my family in prayer." })).resolves.toEqual({ success: true, emailNotificationSent: true });
     expect(dbMocks.createContactMessage).toHaveBeenCalledWith({ name: "Jordan Smith", email: "jordan@example.org", subject: "Prayer request", message: "Please keep my family in prayer." });

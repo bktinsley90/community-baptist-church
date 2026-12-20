@@ -38,7 +38,7 @@ const contactInput = z.object({
   name: z.string().trim().min(2).max(120),
   email: z.string().trim().email().max(320),
   subject: z.string().trim().min(3).max(180),
-  message: z.string().trim().min(10).max(5_000),
+  message: z.string().trim().min(11).max(5_000),
 });
 
 export const appRouter = router({
